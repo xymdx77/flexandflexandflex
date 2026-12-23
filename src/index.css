@@ -294,3 +294,10 @@ body {
   opacity: 1;
 }
 /* End checkbox styles */
+
+/* storage message */
+.notice {
+  border-left: 0.5rem solid #ca3c3c;
+  padding: 1rem;
+  background-color: #fdf0f0;
+}

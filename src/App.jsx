@@ -3,6 +3,7 @@ import Form from "./components/Form";
 import FilterButton from "./components/FilterButton";
 import Todo from "./components/Todo";
 import { nanoid } from "nanoid";
+import { MESSAGES, loadTasks, saveTasks } from "./storage";
 
 function usePrevious(value) {
   const ref = useRef(null);
@@ -21,8 +22,16 @@ const FILTER_MAP = {
 const FILTER_NAMES = Object.keys(FILTER_MAP);
 
 function App(props) {
-  const [tasks, setTasks] = useState(props.tasks);
+  const [saved] = useState(loadTasks);
+  const [tasks, setTasks] = useState(saved.tasks ?? props.tasks);
+  const [notice, setNotice] = useState(MESSAGES[saved.status]);
   const [filter, setFilter] = useState("All");
+
+  // Все операции со списком проходят здесь: новый список показывается и сохраняется.
+  function changeTasks(newTasks) {
+    setTasks(newTasks);
+    setNotice(saveTasks(newTasks) ? undefined : MESSAGES.notSaved);
+  }
 
   function toggleTaskCompleted(id) {
     const updatedTasks = tasks.map((task) => {
@@ -34,12 +43,12 @@ function App(props) {
       }
       return task;
     });
-    setTasks(updatedTasks);
+    changeTasks(updatedTasks);
   }
 
   function deleteTask(id) {
     const remainingTasks = tasks.filter((task) => id !== task.id);
-    setTasks(remainingTasks);
+    changeTasks(remainingTasks);
   }
 
   function editTask(id, newName) {
@@ -52,7 +61,7 @@ function App(props) {
       // Return the original task if it's not the edited task
       return task;
     });
-    setTasks(editedTaskList);
+    changeTasks(editedTaskList);
   }
 
   const taskList = tasks
@@ -80,7 +89,7 @@ function App(props) {
 
   function addTask(name) {
     const newTask = { id: "todo-" + nanoid(), name: name, completed: false };
-    setTasks([...tasks, newTask]);
+    changeTasks([...tasks, newTask]);
   }
 
   const tasksNoun = taskList.length !== 1 ? "tasks" : "task";
@@ -98,6 +107,11 @@ function App(props) {
   return (
     <div className="todoapp stack-large">
       <h1>TodoMatic</h1>
+      {notice && (
+        <p className="notice" role="alert">
+          {notice}
+        </p>
+      )}
       <Form addTask={addTask} />
       <div className="filters btn-group stack-exception">{filterList}</div>
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
