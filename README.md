@@ -1,46 +1,71 @@
-# todo-react
+# TodoMatic — Модуль сохранения задач в браузере (Вариант 2)
 
-Sample todo app built with the React/ReactDOM framework. For the accompanying documentation, see
-[Understanding client-side JavaScript frameworks
-: React tutorials](https://wiki.developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks#React_tutorials).
+Приложение «Список задач» на базе учебного проекта Todo React из руководства MDN (JavaScript, React, Vite) с модулем, который сохраняет задачи в localStorage и восстанавливает их при открытии страницы.
 
-For the live version, see https://mdn.github.io/todo-react/.
+## Сведения об авторе
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- **Студент:** [ЗАПОЛНИТЬ: фамилия, имя, отчество]
+- **Группа:** И9-23Г
+- **Практика:** Производственная практика ПП.02.01 (ПМ.02 «Осуществление интеграции программных модулей»)
+- **Вариант:** 2 — Модуль сохранения задач в браузере (формулировка в [TASK.md](TASK.md))
 
-## Getting started
+## Требования к окружению
 
-To get this app running locally, you'll need to have [Node.js](https://nodejs.org/en/) and [Yarn](https://yarnpkg.com/getting-started/install) installed on your machine.
-In the project directory, you can run:
+- Node.js 18 или выше (проверено на Node.js 26.14.0, Windows 11)
+- npm (ставится вместе с Node.js)
+- Git
+- Современный браузер (проверено в Microsoft Edge)
 
-```bash
-yarn && yarn start
-```
+## Установка и запуск
 
-More information about the available commands can be found in the [Contributing](CONTRIBUTING.md) guide.
+    # 1. Клонирование репозитория
+    git clone https://github.com/xymdx77/flexandflexandflex.git
+    cd flexandflexandflex
 
-## Learn More
+    # 2. Зависимости
+    npm install
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+    # 3. Запуск для разработки: страница откроется в браузере
+    npm run dev
 
-The following sections are recommended:
+    # 4. Сборка и запуск готовой версии
+    npm run build
+    npm run preview
 
-- [Code Splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-- [Analyzing the Bundle Size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-- [Making a Progressive Web App](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-- [Advanced Configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-- [Deployment](https://facebook.github.io/create-react-app/docs/deployment)
-- [npm run build fails to minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+После запуска приложение доступно по адресу: **http://localhost:3000**
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Запуск тестов
 
-## Contributing
+    npm test
+    # с измерением покрытия
+    npm run coverage
+    # проверка стиля кода
+    npm run lint
 
-Our project welcomes contributions from any member of our community.
-To get started contributing, please see our [Contributor Guide](CONTRIBUTING.md).
+Всего 30 тестов: 19 проверяют модуль хранения, 11 – его работу вместе с приложением. Сценарии описаны в [tests/TESTING.md](tests/TESTING.md).
 
-By participating in and contributing to our projects and discussions, you acknowledge that you have read and agree to our [Code of Conduct](CODE_OF_CONDUCT.md).
+## Описание проекта
 
-## License
+Исходное приложение добавляет, переименовывает, удаляет и отмечает задачи, но после перезагрузки страницы список возвращается к трём начальным задачам. В варианте 2 добавлен файл `src/storage.js` с функциями `loadTasks` и `saveTasks`. Каждая операция со списком сохраняет идентификатор, название и состояние всех задач, а при открытии страницы список восстанавливается. Если сохранённые данные повреждены, приложение показывает сообщение и запускается с пустым списком.
 
-This project is licensed under the [LICENSE](LICENSE).
+Исходный проект описан в [BASELINE.md](BASELINE.md), перечень изменений — в [docs/CHANGES.md](docs/CHANGES.md).
+
+## Пример использования нового модуля
+
+1. Откройте приложение, добавьте задачу «Купить хлеб» и отметьте её выполненной.
+2. Обновите страницу или откройте её в новой вкладке: задача на месте, отметка сохранена.
+3. Откройте инструменты разработчика (F12), вкладка Console, и испортите запись: `localStorage.setItem("todomatic.tasks", "[{")`.
+4. Обновите страницу: появится сообщение о повреждённых данных, список будет пуст.
+5. Добавьте задачу: сообщение исчезнет, список снова сохраняется.
+
+## Известные ограничения
+
+- Данные хранятся только в этом браузере и для этого адреса, на другое устройство они не переносятся.
+- Если приложение открыто в двух вкладках, сохраняется список той, где изменение сделано последним.
+- Повреждённая запись отбрасывается целиком, даже если в ней верна часть задач, и заменяется при первом изменении списка.
+- Выбранный фильтр не сохраняется.
+- Задачу можно создать с пустым названием, а кнопка Save без ввода стирает прежнее: так работает исходное приложение.
+
+## Лицензия
+
+Проект распространяется под лицензией Mozilla Public License 2.0 (см. файл LICENSE).
