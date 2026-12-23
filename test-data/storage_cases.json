@@ -1,0 +1,21 @@
+{
+  "valid": [
+    { "title": "пустой список", "text": "[]", "count": 0 },
+    { "title": "одна задача", "text": "[{\"id\":\"todo-1\",\"name\":\"Купить хлеб\",\"completed\":false}]", "count": 1 },
+    { "title": "задача с пустым названием", "text": "[{\"id\":\"todo-1\",\"name\":\"\",\"completed\":true}]", "count": 1 },
+    { "title": "лишнее поле отбрасывается", "text": "[{\"id\":\"todo-1\",\"name\":\"Купить хлеб\",\"completed\":false,\"color\":\"red\"}]", "count": 1 }
+  ],
+  "damaged": [
+    { "title": "пустая строка", "text": "" },
+    { "title": "оборванный JSON", "text": "[{\"id\":\"todo-1\",\"name\":\"Куп" },
+    { "title": "null вместо списка", "text": "null" },
+    { "title": "объект вместо списка", "text": "{\"id\":\"todo-1\"}" },
+    { "title": "null вместо задачи", "text": "[null]" },
+    { "title": "нет идентификатора", "text": "[{\"name\":\"Купить хлеб\",\"completed\":false}]" },
+    { "title": "пустой идентификатор", "text": "[{\"id\":\"\",\"name\":\"Купить хлеб\",\"completed\":false}]" },
+    { "title": "название не строка", "text": "[{\"id\":\"todo-1\",\"name\":5,\"completed\":false}]" },
+    { "title": "состояние не логическое", "text": "[{\"id\":\"todo-1\",\"name\":\"Купить хлеб\",\"completed\":\"no\"}]" },
+    { "title": "повтор идентификатора", "text": "[{\"id\":\"todo-1\",\"name\":\"A\",\"completed\":false},{\"id\":\"todo-1\",\"name\":\"B\",\"completed\":false}]" },
+    { "title": "одна задача из двух неверна", "text": "[{\"id\":\"todo-1\",\"name\":\"A\",\"completed\":false},{\"id\":\"todo-2\"}]" }
+  ]
+}

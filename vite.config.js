@@ -7,6 +7,7 @@ export default defineConfig({
   base: "./",
   test: {
     environment: "jsdom",
+    setupFiles: ["tests/setup.js"],
     include: ["tests/**/*.test.{js,jsx}"],
     coverage: { include: ["src/**/*.{js,jsx}"], exclude: ["src/main.jsx"] },
   },
